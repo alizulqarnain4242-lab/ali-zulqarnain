@@ -1,28 +1,27 @@
 # UniSphere — University Management System
-
-A responsive front-end prototype for a University Management System (UMS), created for a university software engineering project.
+Responsive university portal frontend with Supabase Auth and PostgreSQL backend.
 
 ## Modules
-- Login and account registration (browser-local demonstration only)
-- Role-based Admin and Student navigation
-- Dashboard summary
-- Student records (add, edit, delete, search)
-- Course records (add, edit, delete, search)
-- Attendance records (add, edit, delete, search)
-- Results records (add, edit, delete, search)
-- Registered account list for Admin
+- Email/password sign-up and sign-in
+- Admin, Teacher and Student roles
+- Dashboard, students, courses, attendance, results and user list
+- Add/edit/delete/search academic records
+- PostgreSQL with Row Level Security
 
-## Run locally
-Open `index.html` in a modern browser. No build step is required.
+## Backend setup
+1. Create a project at https://supabase.com.
+2. Run all SQL from `supabase/schema.sql` in Supabase SQL Editor.
+3. Copy Project URL and anon/publishable key from Project Settings → API.
+4. Put those values in `config.js`. Never use the service_role key in browser code.
+5. In Authentication → URL Configuration add your deployed website URL.
 
-## Publish with GitHub Pages
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/(root)`, then Save.
-4. Wait for GitHub Pages to publish. The public URL will appear in that Pages section.
+## First admin
+Register your own account, then run in SQL Editor:
+`update public.profiles set role='admin' where id=(select id from auth.users where email='YOUR_EMAIL');`
+New signups are Students by default.
 
-## Important limitations
-This is a learning/demo prototype. It uses browser `localStorage`, not a real server database. Passwords are not securely hashed and data is only available in the browser where it was entered. Do not use real credentials or sensitive student records. It does not currently provide Gmail/Google OAuth or a production backend. A secure deployment requires a configured backend (for example Supabase), database policies, and OAuth credentials stored as deployment secrets.
+## Public deployment
+Import this GitHub repository into Vercel (Framework: Other, build command blank, output directory root). Deploy. GitHub Pages can host static frontend files but does not run the backend; Supabase provides hosted authentication/database.
 
-## Project
-University Management System — University of South Asia, Lahore.
+## Security notice
+This is a student project starter. Attendance/results are currently visible to all authenticated users; add student-specific row policies before using real student records. Configure production email/SMTP, audit logs, backups and privacy controls before real-world use.
